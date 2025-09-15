@@ -4,7 +4,9 @@
     "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "migrate:up": "node scripts/migrate-up.mjs",
+    "migrate:down": "node scripts/migrate-down.mjs"
   },
   "dependencies": {
     "@types/node": "^20.10.5",
