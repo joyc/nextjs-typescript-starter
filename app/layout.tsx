@@ -24,7 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={GeistSans.variable + " bg-gray-50"}>{children}</body>
+      <body className={GeistSans.variable + " bg-background text-foreground"}>{children}</body>
     </html>
   );
 }

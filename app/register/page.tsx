@@ -4,7 +4,12 @@ import { redirect } from 'next/navigation';
 import { createUser, getUser } from 'app/db';
 import { SubmitButton } from 'app/submit-button';
 
-export default function Login() {
+export default function Login({
+  searchParams,
+}: {
+  searchParams?: { redirect?: string };
+}) {
+  const redirectTo = searchParams?.redirect || '/login';
   async function register(formData: FormData) {
     'use server';
     let email = formData.get('email') as string;
@@ -15,7 +20,10 @@ export default function Login() {
       return 'User already exists'; // TODO: Handle errors with useFormStatus
     } else {
       await createUser(email, password);
-      redirect('/login');
+      // After registration, go to login with the original redirect hint if any
+      let url = new URL('/login', 'http://localhost');
+      if (searchParams?.redirect) url.searchParams.set('redirect', searchParams.redirect);
+      redirect(url.pathname + (url.search || ''));
     }
   }
 

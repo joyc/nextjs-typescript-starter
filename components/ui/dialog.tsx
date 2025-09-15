@@ -1,32 +1,30 @@
 "use client";
-import * as React from "react";
+import * as React from 'react';
+import * as RadixDialog from '@radix-ui/react-dialog';
+import { cn } from '@/lib/utils';
 
-export function Dialog({ open, onOpenChange, children }: { open: boolean; onOpenChange: (v: boolean) => void; children: React.ReactNode; }) {
-  React.useEffect(() => {
-    if (open) document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = ''; };
-  }, [open]);
-  if (!open) return null;
+export function Dialog({ open, onOpenChange, children }: { open: boolean; onOpenChange: (v: boolean) => void; children: React.ReactNode }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/40" onClick={() => onOpenChange(false)} />
-      <div className="relative z-10 w-full max-w-md rounded-xl bg-white shadow-lg border border-stone-200">
-        {children}
-      </div>
-    </div>
+    <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
+      <RadixDialog.Portal>
+        <RadixDialog.Overlay className="fixed inset-0 z-50 bg-black/40 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <RadixDialog.Content className="fixed left-1/2 top-1/2 z-50 grid w-full max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 border border-border bg-popover text-popover-foreground p-0 shadow-lg duration-200 rounded-xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
+          {children}
+        </RadixDialog.Content>
+      </RadixDialog.Portal>
+    </RadixDialog.Root>
   );
 }
 
-export function DialogHeader({ children }: { children: React.ReactNode }) {
-  return <div className="px-4 py-3 border-b border-stone-100">{children}</div>;
+export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn('px-4 py-3 border-b', className)} {...props} />;
 }
-export function DialogTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-lg font-semibold text-stone-900">{children}</h3>;
+export function DialogTitle({ className, ...props }: React.ComponentPropsWithoutRef<typeof RadixDialog.Title>) {
+  return <RadixDialog.Title className={cn('text-lg font-semibold text-stone-900', className)} {...props} />;
 }
-export function DialogContent({ children }: { children: React.ReactNode }) {
-  return <div className="px-4 py-4">{children}</div>;
+export function DialogContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn('px-4 py-4', className)} {...props} />;
 }
-export function DialogFooter({ children }: { children: React.ReactNode }) {
-  return <div className="px-4 py-3 border-t border-stone-100 flex gap-3 justify-end">{children}</div>;
+export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn('px-4 py-3 border-t flex gap-3 justify-end', className)} {...props} />;
 }
-
